@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TQFT Daily · 拓扑量子场论每日认知拓展站</title>
+  <!-- KaTeX for publication-grade TeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Mobile Topbar -->
+  <header class="mobile-header">
+    <button id="menuToggle" class="icon-btn" aria-label="展开目录">☰</button>
+    <div class="mobile-brand">TQFT Daily</div>
+    <button id="themeToggleMobile" class="icon-btn" aria-label="切换明暗主题">◐</button>
+  </header>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-badge">TOPOLOGICAL QFT · DAILY STUDIO</div>
+        <h1 class="brand-title">拓扑场论认知拓展</h1>
+        <p class="brand-sub">从高能重离子、朗道能级与量子纠缠出发，每日一期交互式理论物理深潜</p>
+        <div class="sidebar-actions">
+          <button id="themeToggle" class="pill-btn">切换亮色纸张模式</button>
+          <button id="openRoadmapBtn" class="pill-btn ghost">十阶路线图</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">已发布期数（每日 9:00 自动更新）</div>
+        <nav id="episodeNav" class="episode-nav"></nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">即将解锁 · 认知阶梯</div>
+        <div id="upcomingNav" class="upcoming-nav"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-row">
+          <span>当前进度</span>
+          <strong id="progressBadge">2 / 10</strong>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 20%;"></div>
+        </div>
+        <div class="footer-note">每日 9:00 更新 · TQFT 认知拓展专栏</div>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Content -->
+    <main class="main-stage">
+      <article id="articleRoot" class="article-container"></article>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal for Figures / Videos -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="关闭大图">✕</button>
+    <div id="lightboxBody" class="lightbox-body"></div>
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+
+  <!-- Roadmap Modal -->
+  <div id="roadmapModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="brand-badge">CURRICULUM ARCHITECTURE</div>
+          <h2>十阶动态 TQFT 认知拓展路线图</h2>
+        </div>
+        <button id="roadmapClose" class="icon-btn" aria-label="关闭路线图">✕</button>
+      </div>
+      <div id="roadmapList" class="roadmap-list"></div>
+    </div>
+  </div>
+
+  <!-- Episode Registry (Zero-Build, works via both http://localhost and direct file://!) -->
+  <script>
+    window.TQFT_EPISODES = [];
+  </script>
+  <script src="data/manifest.js"></script>
+  <script src="data/episodes/day01.js"></script>
+  <script src="data/episodes/day02.js"></script>
+  <!-- DAILY_EPISODE_SCRIPTS_END -->
+  <script src="app.js"></script>
+</body>
+</html>
